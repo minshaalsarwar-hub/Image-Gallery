@@ -1,0 +1,135 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  width: 85%;
+  max-width: 1100px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 25px;
+  position: relative;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* 🔥 Main Image Same Like Video */
+.main-image-wrapper {
+  width: 100%;
+  height: 60vh;        /* FIXED HEIGHT */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.modal-main-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 15px;
+}
+
+/* 🔥 Masonry Layout */
+.related-masonry {
+  column-count: 4;
+  column-gap: 12px;
+}
+
+@media (max-width: 992px) {
+  .related-masonry {
+    column-count: 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .related-masonry {
+    column-count: 2;
+  }
+}
+
+.related-img {
+  width: 100%;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  break-inside: avoid;
+}
+
+.related-img:hover {
+  transform: scale(1.04);
+}
+
+
+
+/* new code  */
+
+/* Masonry related images wrapper */
+.related-masonry {
+  column-count: 4;
+  column-gap: 12px;
+}
+
+@media (max-width: 992px) {
+  .related-masonry {
+    column-count: 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .related-masonry {
+    column-count: 2;
+  }
+}
+
+/* Related Image Card (for download button overlay) */
+.related-img-card {
+  position: relative; /* ✅ Needed for button positioning */
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+
+.related-img {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.related-img-card:hover .related-img {
+  transform: scale(1.03);
+}
+
+/* Download button overlay on hover */
+.related-img-card .download-btn {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.related-img-card:hover .download-btn {
+  opacity: 1;
+}
